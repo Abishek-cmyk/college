@@ -1,0 +1,88 @@
+<html>
+  <head>
+    <title>
+      Form Validation
+    </title>
+  </head>
+  <body>
+    
+    <div *ngIf="!showResult()" class="form-box">
+  <h1 class="text-5xl">Registration Form</h1>
+
+  <form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+
+    <label>Name</label>
+    <input type="text" formControlName="name">
+    <small *ngIf="registerForm.get('name')?.touched && registerForm.get('name')?.invalid">
+      Name is required
+    </small>
+
+    <label>Email</label>
+    <input type="email" formControlName="email">
+    <small *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+      Enter valid email
+    </small>
+
+    <label>Password</label>
+    <input type="password" formControlName="password">
+    <small *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+      Minimum 6 characters required
+    </small>
+
+    <label>Phone Number</label>
+    <input type="text" formControlName="phone">
+    <small *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid">
+      Enter 10 digit phone number
+    </small>
+
+    <label>Gender</label>
+    <select formControlName="gender">
+      <option value="">Select</option>
+      <option>Male</option>
+      <option>Female</option>
+    </select>
+    <small *ngIf="registerForm.get('gender')?.touched && registerForm.get('gender')?.invalid">
+      Please select gender
+    </small>
+
+    <button type="submit" [disabled]="registerForm.invalid">
+      Submit
+    </button>
+  </form>
+</div>
+
+<p [ngStyle]="{color: textColor}">
+  Abishekraj
+</p>
+
+<button (click)="changeColor()">Change Color</button>
+
+     <p>The time is @DateTime.Now</p>
+
+
+
+
+<div *ngIf="showResult()" class="result-box">
+  <h1>Submitted Details</h1>
+
+  <p><b>Name:</b> {{ submittedData()?.name }}</p>
+  <p><b>Email:</b> {{ submittedData()?.email }}</p>
+  <p><b>Password:</b> {{ submittedData()?.password }}</p>
+  <p><b>Phone:</b> {{ submittedData()?.phone }}</p>
+  <p><b>Gender:</b> {{ submittedData()?.gender }}</p>
+
+  <button (click)="goBack()">Go Back</button>
+</div>
+
+
+
+  </body>
+</html>
+
+
+
+
+
+
+
+

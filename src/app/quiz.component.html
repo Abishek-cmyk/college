@@ -1,0 +1,59 @@
+<div class="quiz-box" *ngIf="!showResult()">
+
+  <!-- IMAGE ONLY IF CORRECT -->
+  <img
+    *ngIf="selectedOption() === questions()[currentIndex()].correct"
+    class="question-img"
+    [src]="questions()[currentIndex()].image"
+  />
+
+  <h3>{{ questions()[currentIndex()].question }}</h3>
+
+  <div class="options">
+    <button
+      *ngFor="let opt of questions()[currentIndex()].options; let i = index"
+      (click)="selectOption(i)"
+      [ngClass]="{
+        correct: selectedOption() !== null && i === questions()[currentIndex()].correct,
+        wrong: selectedOption() === i && i !== questions()[currentIndex()].correct
+      }"
+    >
+      {{ opt }}
+    </button>
+  </div>
+
+  <!-- WRONG MESSAGE ONLY -->
+  <p class="msg wrong-msg"
+     *ngIf="selectedOption() !== null && selectedOption() !== questions()[currentIndex()].correct">
+    ❌ Wrong Answer
+  </p>
+
+  <!-- CORRECT MESSAGE ONLY -->
+  <p class="msg correct-msg"
+     *ngIf="selectedOption() === questions()[currentIndex()].correct">
+    ✅ You selected correct answer
+  </p>
+
+  <button class="next-btn"
+          *ngIf="selectedOption() !== null"
+          (click)="nextQuestion()">
+    Next
+  </button>
+</div>
+
+<!-- RESULT SECTION -->
+<div class="result-box" *ngIf="showResult()">
+
+  <h2>Your Score</h2>
+  <h3>{{ score() }} / {{ questions().length }}</h3>
+
+  <button (click)="showScoreImage.set(true)">
+    Show Score Card
+  </button>
+
+  <img
+    *ngIf="showScoreImage()"
+    class="score-img"
+    [src]="getScoreImage()"
+  />
+</div>
